@@ -54,36 +54,29 @@ let animationDirection = 1;
 let animationPosition = 50;
 let lastAnimationTime = performance.now();
 
+let heroVisible = false;
+let animationFrameId = null;
 
 function animateComparison(currentTime) {
 
+    if (!heroVisible || document.hidden) return;
+
     if (autoAnimation && !isDragging) {
 
-        const delta =
-            currentTime - lastAnimationTime;
+        const delta = currentTime - lastAnimationTime;
 
-        lastAnimationTime =
-            currentTime;
+        lastAnimationTime = currentTime;
 
-        animationPosition +=
-            animationDirection *
-            delta *
-            0.018;
+        animationPosition += animationDirection * delta * 0.018;
 
         if (animationPosition >= 88) {
-
             animationPosition = 88;
-
             animationDirection = -1;
-
         }
 
         if (animationPosition <= 12) {
-
             animationPosition = 12;
-
             animationDirection = 1;
-
         }
 
         hero.style.setProperty(
@@ -97,20 +90,50 @@ function animateComparison(currentTime) {
         );
 
     } else {
-
         lastAnimationTime = currentTime;
+    }
+
+    animationFrameId = requestAnimationFrame(animateComparison);
+}
+
+const heroObserver = new IntersectionObserver((entries) => {
+
+    heroVisible = entries[0].isIntersecting;
+
+    if (heroVisible && !document.hidden) {
+
+        lastAnimationTime = performance.now();
+
+        if (!animationFrameId) {
+            animationFrameId = requestAnimationFrame(animateComparison);
+        }
+
+    } else {
+
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
 
     }
 
-    requestAnimationFrame(
-        animateComparison
-    );
-}
+}, { threshold: 0.1 });
 
+heroObserver.observe(hero);
 
-requestAnimationFrame(
-    animateComparison
-);
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+
+    } else if (heroVisible && !animationFrameId) {
+
+        lastAnimationTime = performance.now();
+        animationFrameId = requestAnimationFrame(animateComparison);
+
+    }
+
+});
 
 
 /* =====================================================
@@ -384,7 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // لرزش اولیه و تکرار هر 2.5 ثانیه
     vibrateRequest();
-    setInterval(vibrateRequest, 1000);
+    setInterval(vibrateRequest, 6000);
 });
 
 /* ******************************************************************************************************************************** */
@@ -651,45 +674,39 @@ processObserver.observe(
 
 /* ******************************************************************************************************************************** */
 /* انیمیشن بخش ویدئو */
-
 const videoCards = document.querySelectorAll(".video-card");
 
 videoCards.forEach((card) => {
     const video = card.querySelector("video");
+    const playButton = card.querySelector(".play-button");
 
     if (!video) return;
 
     const previewStart =
         Number(video.dataset.previewStart) || 0;
 
-    card.addEventListener("mouseenter", () => {
-        if (video.readyState >= 1) {
-            if (video.currentTime < previewStart) {
-                video.currentTime = previewStart;
+    if (playButton) {
+        playButton.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (video.paused) {
+                if (video.readyState >= 1 && video.currentTime < previewStart) {
+                    video.currentTime = previewStart;
+                }
+
+                video.play().catch(() => {});
+            } else {
+                video.pause();
             }
-        }
-
-        video.play().catch(() => {});
-    });
-
-    card.addEventListener("mouseleave", () => {
-        video.pause();
-        video.currentTime = 0;
-    });
-
-    card.addEventListener("touchstart", () => {
-        if (video.readyState >= 1) {
-            video.currentTime = previewStart;
-        }
-
-        video.play().catch(() => {});
-    }, { passive: true });
+        });
+    }
 
     video.addEventListener("ended", () => {
         video.currentTime = previewStart;
     });
-    
 });
+
 document.querySelectorAll(".video-preview").forEach(preview => {
     const video = preview.querySelector("video");
     const playButton = preview.querySelector(".play-button");
