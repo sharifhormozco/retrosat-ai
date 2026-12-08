@@ -413,6 +413,7 @@ body.light-theme #themeToggle img.sun-icon {
 }
 
 .hero h1 {
+    text-align: justify;
     font-family: Georgia, serif;
     font-style: italic;
     font-size: clamp(52px, 6vw, 90px);
@@ -428,6 +429,7 @@ body.light-theme #themeToggle img.sun-icon {
 }
 
 .hero-description {
+    text-align: justify;
     margin-top: 25px;
     max-width: 520px;
     color: #c1c8ce;
@@ -684,9 +686,10 @@ body.light-theme .stat span {
     min-height: calc(100vh - 72px);
     padding: 80px 0;
     display: grid;
-    grid-template-columns: 330px 1fr;
-    gap: 55px;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
     align-items: start;
+    text-align: justify;
 }
 
 .process-intro {
@@ -708,6 +711,7 @@ body.light-theme .stat span {
 }
 
 .process-intro p {
+    text-align: justify;
     margin-top: 27px;
     max-width: 310px;
     color: #8ea1b3;
@@ -783,6 +787,7 @@ body.light-theme .process-row-title {
 }
 
 .process-row-description {
+    text-align: justify;
     color: #aab5bf;
     font-size: 14px;
     line-height: 1.75;
@@ -1172,6 +1177,7 @@ body.light-theme .page-title p {
 }
 
 .about-content p {
+    text-align: justify;
     color: #a8b4be;
     font-size: 14px;
     line-height: 1.9;
