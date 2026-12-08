@@ -426,6 +426,7 @@ body.light-theme #themeToggle img.sun-icon {
 .hero h1 em {
     color: var(--orange);
     font-style: italic;
+    white-space: nowrap;
 }
 
 .hero-description {
