@@ -900,19 +900,35 @@ body.light-theme .page-title p {
     background: #071827;
 }
 
-.video-preview video {
+.video-preview .video-image {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
-    opacity: 0;
-    transition: opacity .35s ease;
 }
 
-.video-preview video {
-    opacity: 1;
+.video-preview .video-image-base {
+    z-index: 1;
+}
+
+.video-preview .video-image-overlay {
+    z-index: 2;
+    animation: imageCrossfade 8s ease-in-out infinite;
+}
+
+@keyframes imageCrossfade {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-preview .video-image-overlay {
+        animation: none;
+    }
 }
 
 .video-label {
@@ -1239,7 +1255,6 @@ body.light-theme .about-content p {
     poster: unset;
     
 }
-```css
 /* قاب ویدئو */
 .video-preview {
     position: relative;
@@ -1248,34 +1263,7 @@ body.light-theme .about-content p {
     overflow: hidden;
 }
 
-/* ویدئو و پوستر باید دقیقاً یک اندازه داشته باشند */
-.video-preview video,
-.video-preview .video-poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
 
-/* ویدئو زیر پوستر قرار می‌گیرد */
-.video-preview video {
-    z-index: 1;
-}
-
-/* پوستر دقیقاً روی ویدئو قرار می‌گیرد */
-.video-preview .video-poster {
-    display: none;
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* دکمه پخش بالاتر از هر دو قرار می‌گیرد */
-.video-preview .play-button {
-    position: absolute;
-    z-index: 3;
-}
 
 /* فقط زمانی که موس روی کارت نیست، پوستر دیده شود */
 .video-card:not(:hover) .video-poster {
