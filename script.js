@@ -673,58 +673,77 @@ processObserver.observe(
 );
 
 /* ******************************************************************************************************************************** */
-/* انیمیشن بخش ویدئو */
+
+/* VIDEO PLAYER */
+
 const videoCards = document.querySelectorAll(".video-card");
 
 videoCards.forEach((card) => {
     const video = card.querySelector("video");
+    const preview = card.querySelector(".video-preview");
     const playButton = card.querySelector(".play-button");
 
-    if (!video) return;
+    if (!video || !preview || !playButton) return;
 
     const previewStart =
         Number(video.dataset.previewStart) || 0;
 
-    if (playButton) {
-        playButton.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
+    // نمایش و مخفی کردن وضعیت پخش
+    function updatePlayer() {
+        preview.classList.toggle("is-playing", !video.paused);
+    }
 
-            if (video.paused) {
-                if (video.readyState >= 1 && video.currentTime < previewStart) {
+    // کلیک روی Play
+    playButton.addEventListener("click", async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // توقف تمام ویدئوهای دیگر
+        videoCards.forEach((otherCard) => {
+            const otherVideo = otherCard.querySelector("video");
+
+            if (otherVideo && otherVideo !== video) {
+                otherVideo.pause();
+            }
+        });
+
+        if (video.paused) {
+            try {
+                if (video.readyState < 1) {
+                    await new Promise((resolve) => {
+                        video.addEventListener("loadedmetadata", resolve, {
+                            once: true
+                        });
+
+                        video.load();
+                    });
+                }
+
+                if (video.currentTime < previewStart) {
                     video.currentTime = previewStart;
                 }
 
-                video.play().catch(() => {});
-            } else {
-                video.pause();
-            }
-        });
-    }
+                await video.play();
 
+            } catch (error) {
+                updatePlayer();
+            }
+
+        } else {
+            video.pause();
+        }
+    });
+
+    // هماهنگی دکمه با وضعیت واقعی ویدئو
+    video.addEventListener("play", updatePlayer);
+    video.addEventListener("pause", updatePlayer);
     video.addEventListener("ended", () => {
         video.currentTime = previewStart;
+        updatePlayer();
     });
+
 });
 
-document.querySelectorAll(".video-preview").forEach(preview => {
-    const video = preview.querySelector("video");
-    const playButton = preview.querySelector(".play-button");
-
-    if (!video || !playButton) return;
-
-    video.addEventListener("play", () => {
-        preview.classList.add("is-playing");
-    });
-
-    video.addEventListener("pause", () => {
-        preview.classList.remove("is-playing");
-    });
-
-    video.addEventListener("ended", () => {
-        preview.classList.remove("is-playing");
-    });
-});
 
 /* ******************************************************************************************************************************** */
 /* انیمیشن تصاویر صفحه درباره ما */
