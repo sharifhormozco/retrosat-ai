@@ -908,6 +908,15 @@ body.light-theme .page-title p {
     object-fit: cover;
     object-position: center;
     display: block;
+    max-width: none;
+    max-height: none;
+}
+
+.video-preview .video-image-overlay {
+    z-index: 2;
+    opacity: 1;
+    animation: imageCrossfade 8s ease-in-out infinite;
+    will-change: opacity;
 }
 
 .video-preview .video-image-base {
