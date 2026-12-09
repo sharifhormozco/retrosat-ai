@@ -911,7 +911,7 @@ body.light-theme .page-title p {
     transition: opacity .35s ease;
 }
 
-.video-card:hover .video-preview video {
+.video-preview video {
     opacity: 1;
 }
 
