@@ -1938,26 +1938,37 @@ body.light-theme .request-intro {
 /* MOBILE THEME TOGGLE */
 
 .theme-toggle {
-    position: relative !important;
-    width: 25px !important;
-    height: 25px !important;
-    min-width: 25px !important;
-    flex: 0 0 25px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: inline-flex !important;
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+
+    z-index: 1100 !important;
 }
 
 .theme-toggle .sun-icon,
 .theme-toggle .moon-icon {
     position: absolute !important;
-    width: 22px !important;
-    height: 22px !important;
+
     top: 50% !important;
     left: 50% !important;
+
+    width: 25px !important;
+    height: 25px !important;
+
     transform: translate(-50%, -50%) !important;
+
     object-fit: contain !important;
     margin: 0 !important;
 }
