@@ -2042,7 +2042,7 @@ body.light-theme .request-intro {
     .image-label {
         top: 12px;
         padding: 6px 8px;
-        font-size: 7px;
+        font-size: 10px;
     }
 
     .left-label {
@@ -2056,7 +2056,7 @@ body.light-theme .request-intro {
     .archive {
         left: 10px;
         bottom: 12px;
-        font-size: 7px;
+        font-size: 10px;
     }
 
 
