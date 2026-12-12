@@ -1442,7 +1442,7 @@ body.light-theme #contact::after {
 /* Mobile */
 @media (max-width: 600px) {
     #contact::after {
-        width: 110vw;
+        width: 85vw;
     }
 }
 
