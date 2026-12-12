@@ -1898,9 +1898,7 @@ body.light-theme .request-intro {
     html {
     scroll-padding-top: 125px;
 }
-.contact-box {
-    transform: translateY(-15px);
-}
+
 .section {
     scroll-margin-top: 125px;
 }
@@ -2309,6 +2307,8 @@ body.light-theme #process {
     .contact-box {
         min-width: 0;
         width: 100%;
+        transform: translateY(-15px);
+        
     }
 
     .request-container {
