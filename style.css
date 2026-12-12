@@ -1935,13 +1935,10 @@ body.light-theme .request-intro {
         padding: 3px 0;
     }
 
- /* MOBILE THEME TOGGLE */
+/* MOBILE THEME TOGGLE */
 
 .theme-toggle {
-    position: absolute !important;
-    top: 12px !important;
-    right: 4% !important;
-    left: auto !important;
+    position: relative !important;
     width: 25px !important;
     height: 25px !important;
     min-width: 25px !important;
@@ -1956,10 +1953,10 @@ body.light-theme .request-intro {
 .theme-toggle .sun-icon,
 .theme-toggle .moon-icon {
     position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
     width: 22px !important;
     height: 22px !important;
+    top: 50% !important;
+    left: 50% !important;
     transform: translate(-50%, -50%) !important;
     object-fit: contain !important;
     margin: 0 !important;
